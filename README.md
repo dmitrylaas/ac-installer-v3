@@ -1,4 +1,7 @@
-# 🏎️ Assetto Corsa Modular Installer (v3.0)
+<div align="center">
+  <img src="favicon.svg" alt="Assetto Corsa Modular Installer (v3.0)" width="200" height="200" />
+  <h1>Assetto Corsa Modular Installer (v3.0)</h1>
+</div>
 
 Набор Python-скриптов для быстрой установки и настройки Assetto Corsa под Windows. Скрипт сам скачивает базовые компоненты, подтягивает пакет SMP Racing eSports с Яндекс Диска, помогает установить отобранные моды с OverTake.gg и прописывает все рабочие конфиги для игры и Custom Shaders Patch.
 
