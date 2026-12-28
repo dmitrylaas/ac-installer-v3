@@ -1,0 +1,413 @@
+{
+  "schema_version": 3,
+  "auto_core": [
+    {
+      "id": "content_manager_lite",
+      "enabled": true,
+      "name": "Content Manager (Lite)",
+      "version": "Latest",
+      "kind": "content_manager",
+      "github_repo": "gro-ove/actools",
+      "github_asset_name": "Content Manager.zip",
+      "urls": [
+        "https://acstuff.club/app/latest.zip",
+        "https://acstuff.ru/app/latest.zip"
+      ],
+      "marker_paths": [
+        "Content Manager.exe"
+      ],
+      "expected_filename_hint": "Content Manager.zip",
+      "notes": "Автозагрузка последней стабильной версии с GitHub (gro-ove/actools) с резервным откатом на acstuff."
+    },
+    {
+      "id": "csp_0_2_11",
+      "enabled": true,
+      "name": "Custom Shaders Patch (CSP)",
+      "version": "v0.2.11",
+      "kind": "csp",
+      "urls": [
+        "https://acstuff.club/patch/?get=0.2.11",
+        "https://acstuff.ru/patch/?get=0.2.11"
+      ],
+      "marker_paths": [
+        "dwrite.dll",
+        "extension"
+      ],
+      "expected_filename_hint": "lights-patch-v0.2.11.zip",
+      "notes": "Прямая распаковка dwrite.dll и папки extension/ в корень assettocorsa/."
+    },
+    {
+      "id": "advanced_gamepad_assist",
+      "enabled": true,
+      "name": "Advanced Gamepad Assist",
+      "version": "latest",
+      "kind": "gamepad_assist",
+      "github_repo": "adam10603/AC-Advanced-Gamepad-Assist",
+      "urls": [
+        "https://github.com/adam10603/AC-Advanced-Gamepad-Assist/releases/latest"
+      ],
+      "marker_paths": [
+        "extension/lua/joypad-assist/Advanced Gamepad Assist"
+      ],
+      "marker_globs": [
+        "extension/lua/joypad-assist/*advanced*",
+        "apps/lua/*advanced*gamepad*"
+      ],
+      "expected_filename_hint": "Advanced_Gamepad_Assist.zip",
+      "notes": "Плавное руление на геймпаде Xbox и вибрация курков (скачивается без лимита GitHub API)."
+    }
+  ],
+  "smp_racing": {
+    "enabled": true,
+    "name": "SMP Racing eSports Pack",
+    "public_url": "https://disk.yandex.ru/d/qxXqHY6NW-Tehw",
+    "preferred_branch": "В сборе"
+  },
+  "graphics_and_hud": [
+    {
+      "id": "natural_mod_pp_filter",
+      "enabled": true,
+      "name": "Natural Mod PP Filter",
+      "version": "v42.1",
+      "kind": "pp_filter",
+      "urls": [
+        "https://www.overtake.gg/downloads/natural-mod-pp-filter.4551/"
+      ],
+      "marker_globs": [
+        "system/cfg/ppfilters/*Natural_Mod*.ini"
+      ],
+      "expected_filename_hint": "Natural Mod Filter 42.1.zip",
+      "notes": "Стабильный реалистичный PP-фильтр под Default WeatherFX (не зависит от платного Pure)."
+    },
+    {
+      "id": "dynacam_chaser_cam",
+      "enabled": true,
+      "name": "DynaCam (CSP Chaser Camera — 3-е лицо)",
+      "version": "v1.1-public",
+      "kind": "chaser_camera",
+      "urls": [
+        "https://www.overtake.gg/downloads/dynacam-csp-chaser-cam.58913/"
+      ],
+      "marker_paths": [
+        "extension/lua/chaser-camera/dynacam"
+      ],
+      "expected_filename_hint": "DynaCam-1.1-public.zip",
+      "notes": "Ставится строго в extension/lua/chaser-camera/dynacam/ и активируется через IMPLEMENTATION=dynacam."
+    },
+    {
+      "id": "sidekick_hud",
+      "enabled": true,
+      "name": "Sidekick (Симуляторный HUD)",
+      "version": "v1.11.1",
+      "kind": "hud_app",
+      "urls": [
+        "https://www.overtake.gg/downloads/sidekick.11007/"
+      ],
+      "marker_globs": [
+        "apps/python/*sidekick*"
+      ],
+      "expected_filename_hint": "Sidekick.zip",
+      "notes": "Компактная полоска телеметрии (скорость, передача, обороты, шины, топливо, дельта); автоактивация в python.ini."
+    },
+    {
+      "id": "helicorsa_radar",
+      "enabled": true,
+      "name": "Helicorsa (Радар соперников)",
+      "version": "v6",
+      "kind": "hud_app",
+      "urls": [
+        "https://www.overtake.gg/downloads/helicorsa.5199/"
+      ],
+      "marker_globs": [
+        "apps/python/*helicorsa*"
+      ],
+      "expected_filename_hint": "helicorsa.zip",
+      "notes": "Классический лёгкий радар ближайших соперников в борьбе; автоактивация в python.ini."
+    }
+  ],
+  "sounds": [],
+  "cars": [
+    {
+      "id": "estonia_18_18m",
+      "enabled": true,
+      "name": "Estonia-18 / 18M (Formula Easter) — jurik1984",
+      "version": "v1.2",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/estonia-18-18m.27873/"
+      ],
+      "notes": "Ранняя «Формула Восток» 1972–1977 гг. без антикрыльев (обновление с LOD/CSP, мотор ВАЗ-21011)."
+    },
+    {
+      "id": "estonia_19",
+      "enabled": true,
+      "name": "Estonia-19 (Formula Easter) — jurik1984",
+      "version": "v1.1",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/estonia-19.58575/"
+      ],
+      "notes": "Клиновидная «Эстония-19» (1975–1980) с полной поддержкой LOD и CSP."
+    },
+    {
+      "id": "estonia_21",
+      "enabled": true,
+      "name": "Estonia-21 / Formula Mondial — jurik1984",
+      "version": "v1.2",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/estonia-21.13405/"
+      ],
+      "notes": "Легендарная советская формула завода ТАРК с граунд-эффектом (+ версия Formula Mondial, обновление с LOD/CSP)."
+    },
+    {
+      "id": "estonia_25",
+      "enabled": true,
+      "name": "Estonia-25 (F-1600 / F-4) — jurik1984",
+      "version": "v1.0",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/estonia-25.32557/"
+      ],
+      "notes": "Первый советский монокок ТАРК (1990), подвеска push-rod, версии ВАЗ и VW (LOD/CSP)."
+    },
+    {
+      "id": "metalex_mtx1_06",
+      "enabled": true,
+      "name": "Metalex MTX1-06 (Кубок Дружбы) — jurik1984",
+      "version": "v1.2.1",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/metalex-mtx1-06.20176/"
+      ],
+      "notes": "Чехословацкий болид Metalex с граунд-эффектом (соперник Estonia-21, обновление с LOD/CSP)."
+    },
+    {
+      "id": "raf_80",
+      "enabled": true,
+      "name": "RAF 80 (Кубок Дружбы) — jurik1984",
+      "version": "v1.2",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/raf-80.19563/"
+      ],
+      "notes": "Чехословацкая «Формула Восток» 1980-х годов (обновление с LOD/CSP)."
+    },
+    {
+      "id": "melkus_mt77",
+      "enabled": true,
+      "name": "Melkus MT77 (Кубок Дружбы) — jurik1984",
+      "version": "v1.2.5",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/melkus-mt77.18908/"
+      ],
+      "notes": "Болид из ГДР — 5-кратный чемпион Кубка Дружбы соцстран (обновление с LOD/CSP)."
+    },
+    {
+      "id": "lada_2101_a2_group",
+      "enabled": true,
+      "name": "Lada 2101 A2 group (Кубок Дружбы) — jurik1984",
+      "version": "v1.3.0",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/lada-2101-a2-group.17475/"
+      ],
+      "notes": "Кузовной класс Кубка Дружбы (LOD/CSP). По умолчанию 4-ступ. КПП (5-ступ. ряд выбирается в сетапе)."
+    },
+    {
+      "id": "lada_2105_a2_group",
+      "enabled": true,
+      "name": "Lada 2105 A2 group (Кубок Дружбы) — jurik1984",
+      "version": "v1.3.0",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/lada-2105-a2-group.20888/"
+      ],
+      "notes": "Включает версию 1600cc (LOD/CSP). По умолчанию 4-ступ. КПП (5-ступ. ряд выбирается в сетапе)."
+    },
+    {
+      "id": "skoda_130_rs_fuzo",
+      "enabled": true,
+      "name": "Škoda 130 RS (Кубок Дружбы) — Fuzo",
+      "version": "v1.9",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/skoda-130-rs.26700/"
+      ],
+      "notes": "Легендарная заднемоторная классика группы A2, сделана с нуля."
+    },
+    {
+      "id": "radical_sr3_xxr",
+      "enabled": true,
+      "name": "Radical SR3 XXR",
+      "version": "v1.4",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/radical-sr3-xxr.57808/"
+      ],
+      "notes": "Официальный релиз Radical Motorsport × URD по заводским данным (требует CSP и Ready to Race DLC)."
+    },
+    {
+      "id": "caterham_academy_2020",
+      "enabled": true,
+      "name": "Caterham Academy 2020",
+      "version": "v1.5",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/caterham-academy-2020.17855/"
+      ],
+      "notes": "Лёгкий заднеприводный британский монокубок с небольшой мощностью, полностью завершённый мод с нуля."
+    },
+    {
+      "id": "ginetta_supercup_2017",
+      "enabled": true,
+      "name": "Ginetta SuperCup 2017",
+      "version": "v1.7",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/ginetta-supercup-2017.17522/"
+      ],
+      "notes": "Британский заднеприводный монокубок, делался с реальным пилотом серии, встроенный звук от Fonsecker."
+    },
+    {
+      "id": "hyundai_elantra_n_tcr_2024",
+      "enabled": true,
+      "name": "Hyundai Elantra N TCR (2024 specs) — Fuzo",
+      "version": "v1.2",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/hyundai-elantra-n-tcr-2024-specs.70615/"
+      ],
+      "notes": "Переднеприводный туринг TCR 2024 по данным реального пилота Мато Хомолы; сбалансирован (BoP) в пару к Cupra Leon Competición TCR."
+    },
+    {
+      "id": "cupra_leon_competicion_tcr_2024",
+      "enabled": true,
+      "name": "Cupra Leon Competición TCR (2024 specs) — Fuzo",
+      "version": "v1.2",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/cupra-leon-competici%C3%B3n-tcr-2024-specs.70614/"
+      ],
+      "notes": "Переднеприводный туринг TCR 2024 по телеметрии Comtoyou Racing; сбалансирован (BoP) в пару к Hyundai Elantra N TCR."
+    },
+    {
+      "id": "skoda_octavia_cup_2008",
+      "enabled": true,
+      "name": "Škoda Octavia Cup 2008 — Fuzo",
+      "version": "v1.1",
+      "kind": "car",
+      "urls": [
+        "https://www.overtake.gg/downloads/%C5%A0koda-octavia-cup-2008.47418/"
+      ],
+      "notes": "Классический переднеприводный монокубок (без фар по регламенту серии, поддержка CSP)."
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track_bikernieki",
+      "enabled": true,
+      "name": "Biķernieki Race Track (Латвия, Рига — LiDAR)",
+      "version": "v0.6",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/bikernieki-race-track.17186/"
+      ],
+      "notes": "Реальный рижский автодром по данным LiDAR (4 кольцевые конфигурации), историческая арена Кубка Дружбы."
+    },
+    {
+      "id": "track_auto24ring",
+      "enabled": true,
+      "name": "Auto24ring / Porsche Ring (Эстония, Пярну — LiDAR)",
+      "version": "v2.0",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/auto24ring-estonia.20491/"
+      ],
+      "notes": "Современный действующий эстонский автодром по данным LiDAR, одобрен владельцами трассы."
+    },
+    {
+      "id": "track_watkins_glen",
+      "enabled": true,
+      "name": "Watkins Glen International — LilSki (LiDAR)",
+      "version": "v1.1",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/watkins-glen-international.20204/"
+      ],
+      "notes": "Современная конфигурация по данным авиационного LiDAR, 4 варианта и сильный ИИ."
+    },
+    {
+      "id": "track_donington_park",
+      "enabled": true,
+      "name": "Donington Park — Brun (LiDAR)",
+      "version": "v2.02",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/donington-park.3031/"
+      ],
+      "notes": "Современный британский автодром на базе LiDAR с отдельным физическим полотном."
+    },
+    {
+      "id": "sachsenring_2022",
+      "enabled": true,
+      "name": "Sachsenring 2022",
+      "version": "v1.25",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/sachsenring-2022.41511/"
+      ],
+      "notes": "Построен по официальным данным Open LiDAR DGM1 и фотограмметрии. Реальный уклон поворота Omega перепроверен на трассе."
+    },
+    {
+      "id": "ahvenisto_race_circuit",
+      "enabled": true,
+      "name": "Ahvenisto Race Circuit",
+      "version": "v1.1.5",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/ahvenisto-race-circuit.16490/"
+      ],
+      "notes": "Знаменитый техничный автодром («Аппара») с перепадом высот 32 м; сделан с нуля по LiDAR с отдельным физическим полотном."
+    },
+    {
+      "id": "thruxton",
+      "enabled": true,
+      "name": "Thruxton",
+      "version": "v2.02",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/thruxton.6192/"
+      ],
+      "notes": "Самый скоростной автодром Великобритании (этап BTCC). Полностью перестроен по LiDAR с высокодетализированным физическим полотном."
+    },
+    {
+      "id": "track_slovakia_ring_2025",
+      "enabled": true,
+      "name": "SLOVAKIA RING 2025 — Fuzo (LiDAR)",
+      "version": "v1.8",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/slovakia-ring-2025.58764/"
+      ],
+      "notes": "Словацкий автодром с нуля по государственным данным LiDAR ÚGKK SR и CAD (несколько конфигураций, CSP)."
+    },
+    {
+      "id": "track_gunsai",
+      "enabled": true,
+      "name": "Gunma Cycle Sports Center (Gunsai)",
+      "version": "v1.2",
+      "kind": "track",
+      "urls": [
+        "https://www.overtake.gg/downloads/gunma-cycle-sports-center-aka-gunsai-touge-new-scratch-made.32941/"
+      ],
+      "marker_globs": [
+        "content/tracks/*gunsai*",
+        "content/tracks/*gunma*"
+      ],
+      "expected_filename_hint": "Gunma Cycle Sports Center v1.2.rar",
+      "notes": "Японский тестовый полигон Best Motoring / Hot Version (сделан с нуля)."
+    }
+  ]
+}
