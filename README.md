@@ -58,7 +58,7 @@ OverTake.gg не позволяет скачивать архивы напрям
 
 В `mods.json` собраны бесплатные моды с рабочими LOD и внятной физикой.
 
-| Категория | Мод | Версия | Ссылка |
+| Категория | Мод | Версия (в момент публикации) | Ссылка |
 | :--- | :--- | :---: | :--- |
 | Ядро (авто) | Content Manager (Lite) | Latest | [acstuff.club](https://acstuff.club/app/latest.zip) |
 | Ядро (авто) | Custom Shaders Patch (CSP) | v0.2.11 | [acstuff.club](https://acstuff.club/patch/?get=0.2.11) |
