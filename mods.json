@@ -7,8 +7,6 @@
       "name": "Content Manager (Lite)",
       "version": "Latest",
       "kind": "content_manager",
-      "github_repo": "gro-ove/actools",
-      "github_asset_name": "Content Manager.zip",
       "urls": [
         "https://acstuff.club/app/latest.zip",
         "https://acstuff.ru/app/latest.zip"
@@ -17,7 +15,7 @@
         "Content Manager.exe"
       ],
       "expected_filename_hint": "Content Manager.zip",
-      "notes": "Автозагрузка последней стабильной версии с GitHub (gro-ove/actools) с резервным откатом на acstuff."
+      "notes": "Прямая загрузка самой свежей Lite-сборки с официального сервера обновлений acstuff.club (резерв — acstuff.ru)."
     },
     {
       "id": "csp_0_2_11",
@@ -65,23 +63,24 @@
   },
   "graphics_and_hud": [
     {
-      "id": "natural_mod_pp_filter",
+      "id": "purelife_ppfilter_pack",
       "enabled": true,
-      "name": "Natural Mod PP Filter",
-      "version": "v42.1",
+      "name": "PureLIFE PPFilter-Pack",
+      "version": "v4.2.1",
       "kind": "pp_filter",
       "urls": [
-        "https://www.overtake.gg/downloads/natural-mod-pp-filter.4551/"
+        "https://www.overtake.gg/downloads/purelife-ppfilter-pack-for-assetto-corsa.48009/"
       ],
       "marker_globs": [
-        "system/cfg/ppfilters/*Natural_Mod*.ini"
+        "system/cfg/ppfilters/*PureLIFE*.ini",
+        "system/cfg/ppfilters/*purelife*.ini"
       ],
-      "expected_filename_hint": "Natural Mod Filter 42.1.zip",
-      "notes": "Стабильный реалистичный PP-фильтр под Default WeatherFX (не зависит от платного Pure)."
+      "expected_filename_hint": "PureLIFE PPFilter-Pack.zip",
+      "notes": "Реалистичный PP-фильтр под Default WeatherFX в режиме LCS (установщик сам включает LCS в weather_fx.ini)."
     },
     {
       "id": "dynacam_chaser_cam",
-      "enabled": true,
+      "enabled": false,
       "name": "DynaCam (CSP Chaser Camera — 3-е лицо)",
       "version": "v1.1-public",
       "kind": "chaser_camera",
@@ -92,37 +91,23 @@
         "extension/lua/chaser-camera/dynacam"
       ],
       "expected_filename_hint": "DynaCam-1.1-public.zip",
-      "notes": "Ставится строго в extension/lua/chaser-camera/dynacam/ и активируется через IMPLEMENTATION=dynacam."
+      "notes": "Отключено по умолчанию: используется встроенный скрипт CSP Basic (стиль Gran Turismo). Включи enabled=true и camera.chaser_camera_script='dynacam' при желании."
     },
     {
-      "id": "sidekick_hud",
+      "id": "cmrt_essential_hud",
       "enabled": true,
-      "name": "Sidekick (Симуляторный HUD)",
-      "version": "v1.11.1",
+      "name": "CMRT Essential HUD (Lua HUD)",
+      "version": "v1.0.13",
       "kind": "hud_app",
       "urls": [
-        "https://www.overtake.gg/downloads/sidekick.11007/"
+        "https://www.overtake.gg/downloads/cmrt-essential-hud.69475/"
       ],
       "marker_globs": [
-        "apps/python/*sidekick*"
+        "apps/lua/*cmrt*",
+        "apps/lua/*CMRT*"
       ],
-      "expected_filename_hint": "Sidekick.zip",
-      "notes": "Компактная полоска телеметрии (скорость, передача, обороты, шины, топливо, дельта); автоактивация в python.ini."
-    },
-    {
-      "id": "helicorsa_radar",
-      "enabled": true,
-      "name": "Helicorsa (Радар соперников)",
-      "version": "v6",
-      "kind": "hud_app",
-      "urls": [
-        "https://www.overtake.gg/downloads/helicorsa.5199/"
-      ],
-      "marker_globs": [
-        "apps/python/*helicorsa*"
-      ],
-      "expected_filename_hint": "helicorsa.zip",
-      "notes": "Классический лёгкий радар ближайших соперников в борьбе; автоактивация в python.ini."
+      "expected_filename_hint": "CMRT Essential HUD.zip",
+      "notes": "Единый Lua-HUD (спидометр, радар, шины, педали, карта, лидерборд); ставится в apps/lua/ и включается на трассе в правой панели."
     }
   ],
   "sounds": [],

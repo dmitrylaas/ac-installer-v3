@@ -15,25 +15,26 @@
     "fps_cap_ms": 0
   },
   "graphics": {
-    "pp_filter_choice": "natural",
+    "pp_filter_choice": "purelife",
     "enable_motion_blur": true,
     "motion_blur_quality": 2,
     "motion_blur_amount": 0.85,
     "enable_amd_fsr": false
   },
   "camera": {
-    "cockpit_fov": 60,
+    "cockpit_fov": 70,
     "cockpit_near_plane": 0.05,
-    "chase_fov": 50,
+    "chaser_camera_script": "basic",
+    "patch_chase_cam": true,
     "chase_0": {
-      "distance": 6.4,
-      "height": 1.05,
-      "pitch": 1.5
+      "distance": 3.0,
+      "height": 1.45,
+      "pitch": 0.0
     },
     "chase_1": {
-      "distance": 7.0,
-      "height": 1.4,
-      "pitch": 3.5
+      "distance": 3.9,
+      "height": 1.9,
+      "pitch": -1.0
     },
     "neck_fx_preset": "balanced"
   },

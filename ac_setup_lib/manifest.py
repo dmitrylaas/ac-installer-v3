@@ -11,8 +11,9 @@ from .env_utils import clean_windows_path, resolve_environment
 
 
 VALID_NECK_FX_PRESETS: tuple[str, ...] = ("balanced", "dynamic", "calm")
-VALID_PP_FILTER_CHOICES: tuple[str, ...] = ("natural", "purelife", "default")
+VALID_PP_FILTER_CHOICES: tuple[str, ...] = ("purelife", "natural", "default")
 VALID_SHORTCUT_MODES: tuple[str, ...] = ("ask", "start_menu", "desktop", "both", "none")
+VALID_CHASER_CAMERA_SCRIPTS: tuple[str, ...] = ("basic", "dynacam", "off")
 
 ARCHIVE_EXTENSIONS: tuple[str, ...] = (".zip", ".7z", ".rar")
 TEMP_DOWNLOAD_EXTENSIONS: tuple[str, ...] = (
@@ -76,20 +77,21 @@ class UserConfig:
     shadow_map_size: int = 2048
     fps_cap_ms: int = 0
     # Графика
-    pp_filter_choice: str = "natural"
+    pp_filter_choice: str = "purelife"
     enable_motion_blur: bool = True
     motion_blur_quality: int = 2
     motion_blur_amount: float = 0.85
     enable_amd_fsr: bool = False
-    # Камеры (оптимизированы под DynaCam в стиле GT / Forza)
-    cockpit_fov: int = 60
+    # Камеры (1-е лицо: FOV 70° + Neck FX; 3-е лицо: CSP Basic + GT-дистанция chase_cam.ini)
+    cockpit_fov: int = 70
     cockpit_near_plane: float = 0.05
-    chase_fov: int = 50
+    chaser_camera_script: str = "basic"
+    patch_chase_cam: bool = True
     chase_0: ChaseCamPreset = field(
-        default_factory=lambda: ChaseCamPreset(distance=6.4, height=1.05, pitch=1.5)
+        default_factory=lambda: ChaseCamPreset(distance=3.0, height=1.45, pitch=0.0)
     )
     chase_1: ChaseCamPreset = field(
-        default_factory=lambda: ChaseCamPreset(distance=7.0, height=1.4, pitch=3.5)
+        default_factory=lambda: ChaseCamPreset(distance=3.9, height=1.9, pitch=-1.0)
     )
     neck_fx_preset: str = "balanced"
     # Геймплей и реализм
@@ -323,7 +325,7 @@ def load_user_config(config_path: Path, script_dir: Path) -> UserConfig:
         script_dir=script_dir,
     )
 
-    pp_choice = _as_str(graphics_sec, "pp_filter_choice", "natural").strip().lower()
+    pp_choice = _as_str(graphics_sec, "pp_filter_choice", "purelife").strip().lower()
     if pp_choice not in VALID_PP_FILTER_CHOICES:
         raise SetupError(
             f"Некорректное значение graphics.pp_filter_choice='{pp_choice}'. "
@@ -335,6 +337,13 @@ def load_user_config(config_path: Path, script_dir: Path) -> UserConfig:
         raise SetupError(
             f"Некорректное значение camera.neck_fx_preset='{neck_preset}'. "
             f"Допустимо: {', '.join(VALID_NECK_FX_PRESETS)}."
+        )
+
+    chaser_script = _as_str(camera_sec, "chaser_camera_script", "basic").strip().lower()
+    if chaser_script not in VALID_CHASER_CAMERA_SCRIPTS:
+        raise SetupError(
+            f"Некорректное значение camera.chaser_camera_script='{chaser_script}'. "
+            f"Допустимо: {', '.join(VALID_CHASER_CAMERA_SCRIPTS)}."
         )
 
     cm_shortcut = _as_str(cm_sec, "shortcut", "ask").strip().lower()
@@ -388,16 +397,17 @@ def load_user_config(config_path: Path, script_dir: Path) -> UserConfig:
             graphics_sec, "motion_blur_amount", 0.85, min_val=0.0, max_val=2.0
         ),
         enable_amd_fsr=_as_bool(graphics_sec, "enable_amd_fsr", False),
-        cockpit_fov=_as_int(camera_sec, "cockpit_fov", 60, min_val=35, max_val=90),
+        cockpit_fov=_as_int(camera_sec, "cockpit_fov", 70, min_val=35, max_val=90),
         cockpit_near_plane=_as_float(
             camera_sec, "cockpit_near_plane", 0.05, min_val=0.01, max_val=0.50
         ),
-        chase_fov=_as_int(camera_sec, "chase_fov", 50, min_val=35, max_val=90),
+        chaser_camera_script=chaser_script,
+        patch_chase_cam=_as_bool(camera_sec, "patch_chase_cam", True),
         chase_0=_parse_chase_cam(
-            camera_sec, "chase_0", ChaseCamPreset(distance=6.4, height=1.05, pitch=1.5)
+            camera_sec, "chase_0", ChaseCamPreset(distance=3.0, height=1.45, pitch=0.0)
         ),
         chase_1=_parse_chase_cam(
-            camera_sec, "chase_1", ChaseCamPreset(distance=7.0, height=1.4, pitch=3.5)
+            camera_sec, "chase_1", ChaseCamPreset(distance=3.9, height=1.9, pitch=-1.0)
         ),
         neck_fx_preset=neck_preset,
         auto_clutch=_as_bool(gameplay_sec, "auto_clutch", True),

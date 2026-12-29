@@ -97,7 +97,7 @@ def get_start_menu_programs_dir() -> Path:
 
 
 def get_cm_local_appdata_dir() -> Path:
-    """Возвращает каталог данных Content Manager в %LOCALAPPDATA%\AcTools Content Manager."""
+    r"""Возвращает каталог данных Content Manager в %LOCALAPPDATA%\AcTools Content Manager."""
     env_local = os.environ.get("LOCALAPPDATA", "").strip()
     fallback = Path(env_local) if env_local else (Path.home() / "AppData" / "Local")
     local_root = get_known_folder_path(FOLDERID_LOCAL_APPDATA, fallback)
@@ -657,3 +657,4 @@ class StateStore:
         payload = json.dumps(self._data, ensure_ascii=False, indent=2)
         tmp_path.write_text(payload, encoding="utf-8")
         os.replace(tmp_path, self.path)
+

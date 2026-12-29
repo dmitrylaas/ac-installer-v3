@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 if sys.version_info < (3, 10):
     print(
@@ -92,16 +93,20 @@ def _print_banner(
     logger.info("  Документы AC (cfg):   %s", cfg.ac_docs_dir)
     logger.info("  Папка Загрузок:       %s", cfg.downloads_dir)
     logger.info("  Рабочая папка логов:  %s", work_dir)
+    chaser_name = getattr(cfg, "chaser_camera_script", "basic")
+    chase_desc = (
+        f"{chaser_name} | {cfg.chase_0.distance:.1f}м/{cfg.chase_0.height:.2f}м ({cfg.chase_0.pitch:.0f}°) / "
+        f"{cfg.chase_1.distance:.1f}м ({cfg.chase_1.pitch:.0f}°)"
+        if getattr(cfg, "patch_chase_cam", False)
+        else f"{chaser_name} (chase_cam сток)"
+    )
     logger.info(
-        "  Экран и камеры:       %dx%d | Кокпит FOV=%d° (Near=%.2f) | 3-е лицо %.1fм (%.1f°) / %.1fм (%.1f°)",
+        "  Экран и камеры:       %dx%d | Кокпит FOV=%d° (Near=%.2f) | 3-е лицо: %s",
         cfg.width,
         cfg.height,
         cfg.cockpit_fov,
         cfg.cockpit_near_plane,
-        cfg.chase_0.distance,
-        cfg.chase_0.pitch,
-        cfg.chase_1.distance,
-        cfg.chase_1.pitch,
+        chase_desc,
     )
     logger.info(
         "  Реализм:              Виз.урон=%s | Мех.урон=%d%% | Топливо=%.1fx | Шины=%.1fx | AutoClutch=%s",
@@ -395,45 +400,64 @@ def _run_phase1_smp_pack(
     smp_cache = cache_dir / "smp"
     smp_cache.mkdir(parents=True, exist_ok=True)
 
+    max_unit_attempts = 3
     for idx, unit in enumerate(pending, start=1):
         display_target = unit.target_rel or unit.remote_path.lstrip("/")
         logger.info("  [SMP %d/%d] %s", idx, len(pending), display_target)
         ext = ".zip" if unit.item_type == "dir" else Path(unit.name).suffix or ".zip"
         local_archive = smp_cache / f"{_slugify(unit.name)}{ext}"
 
-        try:
-            dl_url = yd_client.get_download_url(smp_cfg.public_url, unit.remote_path)
-            downloader.download_file(
-                urls=(dl_url,),
-                dest_path=local_archive,
-                expected_archive=True,
-                progress_label=unit.name[:42],
-            )
-            install_res = installer.install_smp_unit_zip(local_archive, unit)
-            logger.info("  [OK] %s — %s", unit.name, install_res.details)
-            state.mark_completed(
-                key=f"smp:{unit.remote_path}",
-                fingerprint=unit.fingerprint,
-                meta={
-                    "mod_name": f"SMP: {unit.name}",
-                    "target_rel": unit.target_rel,
-                    "installed_paths": install_res.installed_paths,
-                },
-            )
-            results.append(install_res)
-        except SetupError as exc:
-            logger.error("  [ОШИБКА] SMP '%s': %s", unit.name, exc)
+        last_exc: SetupError | None = None
+        for attempt in range(1, max_unit_attempts + 1):
+            try:
+                dl_url = yd_client.get_download_url(smp_cfg.public_url, unit.remote_path)
+                downloader.download_file(
+                    urls=(dl_url,),
+                    dest_path=local_archive,
+                    expected_archive=True,
+                    progress_label=unit.name[:42],
+                )
+                install_res = installer.install_smp_unit_zip(local_archive, unit)
+                logger.info("  [OK] %s — %s", unit.name, install_res.details)
+                state.mark_completed(
+                    key=f"smp:{unit.remote_path}",
+                    fingerprint=unit.fingerprint,
+                    meta={
+                        "mod_name": f"SMP: {unit.name}",
+                        "target_rel": unit.target_rel,
+                        "installed_paths": install_res.installed_paths,
+                    },
+                )
+                results.append(install_res)
+                last_exc = None
+                break
+            except SetupError as exc:
+                last_exc = exc
+                if attempt < max_unit_attempts:
+                    delay = 3 * attempt
+                    logger.warning(
+                        "  Обрыв при загрузке SMP '%s' (сессия %d/%d) — "
+                        "запрашиваю новую ссылку через %d сек...",
+                        unit.name,
+                        attempt,
+                        max_unit_attempts,
+                        delay,
+                    )
+                    time.sleep(delay)
+            finally:
+                if local_archive.is_file():
+                    local_archive.unlink(missing_ok=True)
+
+        if last_exc is not None:
+            logger.error("  [ОШИБКА] SMP '%s': %s", unit.name, last_exc)
             results.append(
                 InstallResult(
                     mod_id=f"smp_{_slugify(unit.name)}",
                     name=f"SMP Racing: {unit.name}",
                     status="failed",
-                    details=str(exc),
+                    details=str(last_exc),
                 )
             )
-        finally:
-            if local_archive.is_file():
-                local_archive.unlink(missing_ok=True)
 
     return results
 
@@ -488,14 +512,18 @@ def _run_phase3_configs(
         "CSP Motion Blur (без SSLR/SSAO)" if cfg.enable_motion_blur else "Extra FX=ВЫКЛ",
         "ВКЛ" if cfg.enable_amd_fsr else "ВЫКЛ",
     )
+    chaser_name = getattr(cfg, "chaser_camera_script", "basic")
+    chase_summary = (
+        f"3-е лицо ({chaser_name}): {cfg.chase_0.distance:.1f}м/{cfg.chase_0.height:.2f}м ({cfg.chase_0.pitch:.0f}°) / "
+        f"{cfg.chase_1.distance:.1f}м ({cfg.chase_1.pitch:.0f}°)"
+        if getattr(cfg, "patch_chase_cam", False)
+        else f"3-е лицо ({chaser_name}): сток AC"
+    )
     logger.info(
-        "  Камеры:            Кокпит FOV=%d° (Near=%.2f), 3-е лицо %.1fм (%.1f°) / %.1fм (%.1f°), NeckFX=%s",
+        "  Камеры:            Кокпит FOV=%d° (Near=%.2f), %s, NeckFX=%s",
         cfg.cockpit_fov,
         cfg.cockpit_near_plane,
-        cfg.chase_0.distance,
-        cfg.chase_0.pitch,
-        cfg.chase_1.distance,
-        cfg.chase_1.pitch,
+        chase_summary,
         cfg.neck_fx_preset,
     )
     logger.info(
@@ -515,17 +543,6 @@ def _run_phase3_configs(
             "  Пресет CM:         Создан JSON-пресет '%s' (%s)",
             cfg.assists_preset_name,
             patcher.cm_assists_preset_path.name,
-        )
-    if patcher.dynacam_state_path is not None:
-        logger.info(
-            "  DynaCam FOV:       Обновлён пользовательский профиль %s",
-            patcher.dynacam_state_path.name,
-        )
-    if patcher.activated_python_apps:
-        logger.info(
-            "  Python HUD:        ENABLE_PYTHON=%d, активны в python.ini: %s",
-            1 if cfg.enable_python_apps else 0,
-            ", ".join(patcher.activated_python_apps),
         )
     return patcher
 
@@ -572,20 +589,21 @@ def _run_phase4_validation(
     )
     logger.info(
         "   2. Content Manager -> Drive -> внизу слева (три точки рядом с Tyre blankets) "
-        "выбери пресет сложности '%s' (автосцепление ВКЛ, повреждения ВЫКЛ, топливо/шины 1x).",
+        "один раз выбери пресет '%s' (CM на чистом запуске ставит Pro в свою внутреннюю базу).",
         cfg.assists_preset_name,
     )
     logger.info(
-        "   3. HUD (Sidekick + Helicorsa — уже активированы в python.ini): на трассе наведи "
-        "мышь на правый край экрана, включи Sidekick и Helicorsa и расположи их в удобных зонах."
+        "   3. На трассе (правая панель): включи виджеты CMRT Essential HUD; если нужна более "
+        "выраженная вибрация поребриков/разгона — открой Advanced Gamepad Assist Config -> Extra settings."
     )
     logger.info(
-        "   4. Lada 2101 / 2105 A2 (Кубок Дружбы): по умолчанию стоит 4-ступ. КПП — "
-        "5-ступенчатый ряд выбирается в настройках коробки (Setup -> Gears)."
+        "   4. Камеры: 1-е лицо — FOV %d° + адаптивный Neck FX; 3-е лицо — CSP Basic "
+        "(стиль Gran Turismo). При желании правь в config.json -> camera.",
+        cfg.cockpit_fov,
     )
     logger.info(
-        "   5. Чтобы изменить разрешение, камеры или состав модов, отредактируй config.json "
-        "или mods.json и перезапусти RUN_SETUP.bat."
+        "   5. Lada 2101 / 2105 A2 (Кубок Дружбы): по умолчанию 4-ступ. КПП — "
+        "5-ступенчатый ряд выбирается в Setup -> Gears."
     )
     logger.info("=" * 78)
 
