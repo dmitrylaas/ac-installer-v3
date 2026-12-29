@@ -608,8 +608,8 @@ class ConfigPatcher:
 
     def _build_gamepad_fx_updates(self, cfg: UserConfig) -> dict[str, dict[str, str]]:
         """
-        Включает расширение Gamepad FX и скрипт Advanced Gamepad Assist,
-        записывая только реальные секции и ключи из шаблона CSP.
+        Точечно включает Gamepad FX ([BASIC] ENABLED=1) и скрипт Advanced Gamepad Assist
+        ([JOYPAD_ASSIST] ENABLED=1 + IMPLEMENTATION=...), не трогая остальные секции файла.
         """
         script_name = self._detect_gamepad_assist_script(cfg)
         tpl = self._read_csp_template(cfg, "gamepad_fx.ini")
@@ -620,28 +620,31 @@ class ConfigPatcher:
                 opts = set(tpl.options(sec))
                 if sec.upper() == "BASIC" and "ENABLED" in opts:
                     updates.setdefault(sec, {})["ENABLED"] = "1"
+                has_script_opt = "IMPLEMENTATION" in opts or "SCRIPT" in opts
                 if "IMPLEMENTATION" in opts:
                     updates.setdefault(sec, {})["IMPLEMENTATION"] = script_name
                     found_script_key = True
                 if "SCRIPT" in opts:
                     updates.setdefault(sec, {})["SCRIPT"] = script_name
                     found_script_key = True
-                if sec.upper() == "SCRIPT":
-                    if "ACTIVE" in opts:
-                        updates.setdefault(sec, {})["ACTIVE"] = "1"
+                if has_script_opt or sec.upper() in ("JOYPAD_ASSIST", "SCRIPT"):
                     if "ENABLED" in opts:
                         updates.setdefault(sec, {})["ENABLED"] = "1"
+                    if "ACTIVE" in opts:
+                        updates.setdefault(sec, {})["ACTIVE"] = "1"
             if not found_script_key:
-                updates["BASIC"]["SCRIPT"] = script_name
+                updates["JOYPAD_ASSIST"] = {
+                    "ENABLED": "1",
+                    "IMPLEMENTATION": script_name,
+                }
             return updates
 
         return {
             "BASIC": {
                 "ENABLED": "1",
-                "SCRIPT": script_name,
             },
-            "SCRIPT": {
-                "ACTIVE": "1",
+            "JOYPAD_ASSIST": {
+                "ENABLED": "1",
                 "IMPLEMENTATION": script_name,
             },
         }
@@ -854,6 +857,26 @@ class ConfigPatcher:
 
         if should_apply_main:
             written.append(self._patch_docs_ini(cfg, "cfg/controls.ini", updates))
+        elif controls_path.is_file():
+            existing = self._ini.read(controls_path)
+            preset_rumble = updates.get("X360", {}).get("RUMBLE_INTENSITY", "").strip()
+            if (
+                preset_rumble
+                and existing.get("HEADER", "INPUT_METHOD", fallback="").strip().upper() == "X360"
+            ):
+                cur_rumble = existing.get("X360", "RUMBLE_INTENSITY", fallback="").strip()
+                try:
+                    rumble_is_zero = float(cur_rumble) <= 0.0
+                except ValueError:
+                    rumble_is_zero = True
+                if rumble_is_zero:
+                    written.append(
+                        self._patch_docs_ini(
+                            cfg,
+                            "cfg/controls.ini",
+                            {"X360": {"RUMBLE_INTENSITY": preset_rumble}},
+                        )
+                    )
 
         return written
 
@@ -1273,7 +1296,7 @@ class InstallValidator:
             )
         )
 
-        # 3. Advanced Gamepad Assist
+        # 3. Advanced Gamepad Assist (наличие скрипта + активация в gamepad_fx.ini)
         assist_root = game / "extension" / "lua" / "joypad-assist"
         aga_matches = [
             p
@@ -1282,16 +1305,27 @@ class InstallValidator:
             and "force" not in p.name.lower()
             and ("advanced" in p.name.lower() or "assist" in p.name.lower())
         ]
-        aga_ok = bool(aga_matches)
-        report.checks.append(
-            (
-                "Advanced Gamepad Assist",
-                aga_ok,
-                f"Установлен ({aga_matches[0].name})"
-                if aga_ok
-                else "Не найден в extension/lua/joypad-assist/",
-            )
+        gp_ini = docs / "cfg" / "extension" / "gamepad_fx.ini"
+        gp_basic_en = self._read_ini_value(gp_ini, "BASIC", "ENABLED")
+        gp_assist_en = self._read_ini_value(gp_ini, "JOYPAD_ASSIST", "ENABLED")
+        gp_assist_impl = self._read_ini_value(gp_ini, "JOYPAD_ASSIST", "IMPLEMENTATION")
+        aga_cfg_ok = (
+            gp_basic_en == "1"
+            and gp_assist_en == "1"
+            and bool(gp_assist_impl)
+            and any(p.name == gp_assist_impl for p in aga_matches)
         )
+        aga_ok = bool(aga_matches) and aga_cfg_ok
+        if not aga_matches:
+            aga_detail = "Не найден в extension/lua/joypad-assist/"
+        elif not aga_cfg_ok:
+            aga_detail = (
+                f"Найден ({aga_matches[0].name}), но не активен в gamepad_fx.ini "
+                f"(ENABLED={gp_assist_en}, IMPL={gp_assist_impl})"
+            )
+        else:
+            aga_detail = f"Активен ({gp_assist_impl}, ENABLED=1)"
+        report.checks.append(("Advanced Gamepad Assist", aga_ok, aga_detail))
 
         # 4. PP-фильтр + соответствие WeatherFX (Gamma / LCS)
         active_filter = (
