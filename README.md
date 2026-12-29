@@ -30,7 +30,7 @@
 
 ### Фаза 1. Автоматическая загрузка ядра и SMP Racing
 Без участия пользователя скачиваются и распаковываются:
-- Content Manager (Lite) напрямую с официального сервера `acstuff.club` (резерв — `acstuff.ru`).
+- Content Manager (Lite) напрямую с официального сервера `acstuff.club` (резерв – `acstuff.ru`).
 - Custom Shaders Patch `v0.2.11` (`dwrite.dll` и папка `extension/`).
 - Advanced Gamepad Assist (последний релиз с GitHub).
 - Пакет **SMP Racing eSports** с Яндекс Диска (ветка `/В сборе`: 26 автомобилей, 8 российских автодромов, шрифты и конфиги CSP; при кратковременных обрывах сети скрипт автоматически запрашивает свежую ссылку и повторяет загрузку).
@@ -52,7 +52,7 @@ OverTake.gg не позволяет скачивать архивы напрям
 Точечно обновляются файлы конфигурации в `Documents\Assetto Corsa\cfg\`, в папке игры (`system/cfg/chase_cam.ini`, `system/cfg/pitstop.ini`, `system/cfg/audio_engine.ini`) и JSON-пресет сложности в `%LOCALAPPDATA%\AcTools Content Manager\Presets\Assists\`. Новые пользовательские `.ini` создаются на основе заводских шаблонов игры и CSP, без лишних или фиктивных файлов. Все существующие файлы перед изменением сохраняются в бэкап.
 
 ### Фаза 4. Валидация
-В конце запускается `InstallValidator` с 12 проверками: наличие Content Manager, CSP, Advanced Gamepad Assist, соответствие PP-фильтра и режима освещения WeatherFX (LCS или Gamma), камера 3-го лица (`CSP Basic` и `chase_cam.ini`), наличие `CMRT Essential HUD` в `apps/lua/`, включённый пит-стоп мышью (`USE_MOUSE_PITSTOP=1`), параметры реализма и `.cmpreset`, разрешение экрана, `FOV 70°` и взгляды `LB/RB`, пресет управления, звук (`audio_engine.ini` + CSP Reverb) и пакет SMP Racing.
+В конце запускается `InstallValidator` с 12 проверками: наличие Content Manager, CSP, наличие и активация Advanced Gamepad Assist (`[JOYPAD_ASSIST] ENABLED=1` в `gamepad_fx.ini`), соответствие PP-фильтра и режима освещения WeatherFX (LCS или Gamma), камера 3-го лица (`CSP Basic` и `chase_cam.ini`), наличие `CMRT Essential HUD` в `apps/lua/`, включённый пит-стоп мышью (`USE_MOUSE_PITSTOP=1`), параметры реализма и `.cmpreset`, разрешение экрана, `FOV 70°` и взгляды `LB/RB`, пресет управления, звук (`audio_engine.ini` + CSP Reverb) и пакет SMP Racing.
 
 ## 📦 Что входит в сборку
 
@@ -67,30 +67,30 @@ OverTake.gg не позволяет скачивать архивы напрям
 | Графика | PureLIFE PPFilter-Pack | v4.2.1 | [OverTake.gg](https://www.overtake.gg/downloads/purelife-ppfilter-pack-for-assetto-corsa.48009/) |
 | HUD | CMRT Essential HUD (Lua) | v1.0.13 | [OverTake.gg](https://www.overtake.gg/downloads/cmrt-essential-hud.69475/) |
 | Камера *(выкл.)* | DynaCam (опционально, по умолчанию CSP Basic) | v1.1-public | [OverTake.gg](https://www.overtake.gg/downloads/dynacam-csp-chaser-cam.58913/) |
-| Автомобиль | Estonia-18 / 18M (Formula Easter) — jurik1984 | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-18-18m.27873/) |
-| Автомобиль | Estonia-19 (Formula Easter) — jurik1984 | v1.1 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-19.58575/) |
-| Автомобиль | Estonia-21 / Formula Mondial — jurik1984 | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-21.13405/) |
-| Автомобиль | Estonia-25 (F-1600 / F-4) — jurik1984 | v1.0 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-25.32557/) |
-| Автомобиль | Metalex MTX1-06 (Кубок Дружбы) — jurik1984 | v1.2.1 | [OverTake.gg](https://www.overtake.gg/downloads/metalex-mtx1-06.20176/) |
-| Автомобиль | RAF 80 (Кубок Дружбы) — jurik1984 | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/raf-80.19563/) |
-| Автомобиль | Melkus MT77 (Кубок Дружбы) — jurik1984 | v1.2.5 | [OverTake.gg](https://www.overtake.gg/downloads/melkus-mt77.18908/) |
-| Автомобиль | Lada 2101 A2 group (Кубок Дружбы) — jurik1984 | v1.3.0 | [OverTake.gg](https://www.overtake.gg/downloads/lada-2101-a2-group.17475/) |
-| Автомобиль | Lada 2105 A2 group (Кубок Дружбы) — jurik1984 | v1.3.0 | [OverTake.gg](https://www.overtake.gg/downloads/lada-2105-a2-group.20888/) |
-| Автомобиль | Škoda 130 RS (Кубок Дружбы) — Fuzo | v1.9 | [OverTake.gg](https://www.overtake.gg/downloads/skoda-130-rs.26700/) |
+| Автомобиль | Estonia-18 / 18M (Formula Easter) – jurik1984 | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-18-18m.27873/) |
+| Автомобиль | Estonia-19 (Formula Easter) – jurik1984 | v1.1 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-19.58575/) |
+| Автомобиль | Estonia-21 / Formula Mondial – jurik1984 | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-21.13405/) |
+| Автомобиль | Estonia-25 (F-1600 / F-4) – jurik1984 | v1.0 | [OverTake.gg](https://www.overtake.gg/downloads/estonia-25.32557/) |
+| Автомобиль | Metalex MTX1-06 (Кубок Дружбы) – jurik1984 | v1.2.1 | [OverTake.gg](https://www.overtake.gg/downloads/metalex-mtx1-06.20176/) |
+| Автомобиль | RAF 80 (Кубок Дружбы) – jurik1984 | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/raf-80.19563/) |
+| Автомобиль | Melkus MT77 (Кубок Дружбы) – jurik1984 | v1.2.5 | [OverTake.gg](https://www.overtake.gg/downloads/melkus-mt77.18908/) |
+| Автомобиль | Lada 2101 A2 group (Кубок Дружбы) – jurik1984 | v1.3.0 | [OverTake.gg](https://www.overtake.gg/downloads/lada-2101-a2-group.17475/) |
+| Автомобиль | Lada 2105 A2 group (Кубок Дружбы) – jurik1984 | v1.3.0 | [OverTake.gg](https://www.overtake.gg/downloads/lada-2105-a2-group.20888/) |
+| Автомобиль | Škoda 130 RS (Кубок Дружбы) – Fuzo | v1.9 | [OverTake.gg](https://www.overtake.gg/downloads/skoda-130-rs.26700/) |
 | Автомобиль | Radical SR3 XXR *(нужен Ready to Race DLC)* | v1.4 | [OverTake.gg](https://www.overtake.gg/downloads/radical-sr3-xxr.57808/) |
 | Автомобиль | Caterham Academy 2020 | v1.5 | [OverTake.gg](https://www.overtake.gg/downloads/caterham-academy-2020.17855/) |
 | Автомобиль | Ginetta SuperCup 2017 | v1.7 | [OverTake.gg](https://www.overtake.gg/downloads/ginetta-supercup-2017.17522/) |
-| Автомобиль | Hyundai Elantra N TCR (2024 specs) — Fuzo | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/hyundai-elantra-n-tcr-2024-specs.70615/) |
-| Автомобиль | Cupra Leon Competición TCR (2024 specs) — Fuzo | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/cupra-leon-competici%C3%B3n-tcr-2024-specs.70614/) |
-| Автомобиль | Škoda Octavia Cup 2008 — Fuzo | v1.1 | [OverTake.gg](https://www.overtake.gg/downloads/%C5%A0koda-octavia-cup-2008.47418/) |
-| Трасса | Biķernieki Race Track (Латвия — LiDAR) | v0.6 | [OverTake.gg](https://www.overtake.gg/downloads/bikernieki-race-track.17186/) |
-| Трасса | Auto24ring / Porsche Ring (Эстония — LiDAR) | v2.0 | [OverTake.gg](https://www.overtake.gg/downloads/auto24ring-estonia.20491/) |
-| Трасса | Watkins Glen International — LilSki (LiDAR) | v1.1 | [OverTake.gg](https://www.overtake.gg/downloads/watkins-glen-international.20204/) |
-| Трасса | Donington Park — Brun (LiDAR) | v2.02 | [OverTake.gg](https://www.overtake.gg/downloads/donington-park.3031/) |
+| Автомобиль | Hyundai Elantra N TCR (2024 specs) – Fuzo | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/hyundai-elantra-n-tcr-2024-specs.70615/) |
+| Автомобиль | Cupra Leon Competición TCR (2024 specs) – Fuzo | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/cupra-leon-competici%C3%B3n-tcr-2024-specs.70614/) |
+| Автомобиль | Škoda Octavia Cup 2008 – Fuzo | v1.1 | [OverTake.gg](https://www.overtake.gg/downloads/%C5%A0koda-octavia-cup-2008.47418/) |
+| Трасса | Biķernieki Race Track (Латвия – LiDAR) | v0.6 | [OverTake.gg](https://www.overtake.gg/downloads/bikernieki-race-track.17186/) |
+| Трасса | Auto24ring / Porsche Ring (Эстония – LiDAR) | v2.0 | [OverTake.gg](https://www.overtake.gg/downloads/auto24ring-estonia.20491/) |
+| Трасса | Watkins Glen International – LilSki (LiDAR) | v1.1 | [OverTake.gg](https://www.overtake.gg/downloads/watkins-glen-international.20204/) |
+| Трасса | Donington Park – Brun (LiDAR) | v2.02 | [OverTake.gg](https://www.overtake.gg/downloads/donington-park.3031/) |
 | Трасса | Sachsenring 2022 (LiDAR) | v1.25 | [OverTake.gg](https://www.overtake.gg/downloads/sachsenring-2022.41511/) |
 | Трасса | Ahvenisto Race Circuit (LiDAR) | v1.1.5 | [OverTake.gg](https://www.overtake.gg/downloads/ahvenisto-race-circuit.16490/) |
 | Трасса | Thruxton (LiDAR) | v2.02 | [OverTake.gg](https://www.overtake.gg/downloads/thruxton.6192/) |
-| Трасса | SLOVAKIA RING 2025 — Fuzo (LiDAR) | v1.8 | [OverTake.gg](https://www.overtake.gg/downloads/slovakia-ring-2025.58764/) |
+| Трасса | SLOVAKIA RING 2025 – Fuzo (LiDAR) | v1.8 | [OverTake.gg](https://www.overtake.gg/downloads/slovakia-ring-2025.58764/) |
 | Трасса | Gunma Cycle Sports Center (Gunsai) | v1.2 | [OverTake.gg](https://www.overtake.gg/downloads/gunma-cycle-sports-center-aka-gunsai-touge-new-scratch-made.32941/) |
 
 ## 🛠️ Настройка под себя (`config.json`)
@@ -111,20 +111,20 @@ OverTake.gg не позволяет скачивать архивы напрям
 ### Камеры (`camera`)
 - `cockpit_fov`: угол обзора из салона (по умолчанию `70`, записывается в `camera_onboard.ini` и `video.ini`). Углы взгляда влево/вправо (`LB` / `RB`) сохраняются в `[ROTATION]` (`60° / 20`).
 - `cockpit_near_plane`: ближняя плоскость отсечения (по умолчанию `0.05`), чтобы при близкой посадке не резался руль и приборная панель. Скрипт меняет только первое значение пары `NEAR_PLANE` в `graphics_adjustments.ini` (получается `0.05, 10`), не ломая тени на внешних камерах.
-- `chaser_camera_script`: скрипт камеры 3-го лица в CSP (`"basic"` по умолчанию — стабильная камера в стиле Gran Turismo, `"dynacam"` или `"off"`).
+- `chaser_camera_script`: скрипт камеры 3-го лица в CSP (`"basic"` по умолчанию – стабильная камера в стиле Gran Turismo, `"dynacam"` или `"off"`).
 - `patch_chase_cam`, `chase_0`, `chase_1`: параметры камер 3-го лица для `system/cfg/chase_cam.ini` (по умолчанию `3.0 м / 1.45 м / 0°` и `3.9 м / 1.9 м / -1°`; значения `pitch` задаются в градусах и автоматически переводятся в радианы).
 - `neck_fx_preset`: пресет адаптивного движения головы в кокпите (`"balanced"`, `"dynamic"` или `"calm"`).
 
 ### Геймплей и HUD (`gameplay`, `hud`)
 - `auto_clutch`, `auto_shifter`, `auto_blip`: настройки сцепления и переключения передач.
 - `visual_damage`, `damage_rate`, `fuel_rate`, `tyre_wear`, `tyre_blankets`: параметры реализма (по умолчанию повреждения выключены, расход топлива и износ шин `1x`, грелки шин включены). Эти же значения записываются в JSON-пресет Content Manager с именем из `assists_preset_name`.
-- `hide_leaderboard_bar`: скрывает стандартную верхнюю полосу позиций 1–8 (`true`).
+- `hide_leaderboard_bar`: скрывает стандартную верхнюю полосу позиций 1-8 (`true`).
 - `show_proximity_arrows`: стандартные красные стрелки сближения AC. По умолчанию выключены (`false`), потому что в сборке стоит радар из CMRT Essential HUD.
 - `enable_python_apps`: главный тумблер Python-приложений в `gameplay.ini` (оставлен включённым для совместимости со сторонними Python-модами).
-- `use_new_taskbar`: `false` оставляет классическую панель приложений с кнопками 1–4.
+- `use_new_taskbar`: `false` оставляет классическую панель приложений с кнопками 1-4.
 
 ### Управление и модули (`controls`, `content_manager`, `modules`)
-- `controls.apply_preset`: копирует `presets/xbox_customs.ini` в `savedsetups/` и применяет к `controls.ini`. Дополнительно включается `USE_MOUSE_PITSTOP=1` в `system/cfg/pitstop.ini`, чтобы крестовина геймпада работала на TC, ABS, фары и взгляд назад. Если у вас уже настроен руль, скрипт не затрёт текущий `controls.ini`, пока `force_overwrite_controls` стоит в `false`.
+- `controls.apply_preset`: копирует `presets/xbox_customs.ini` в `savedsetups/` и применяет к `controls.ini` (вибрация `RUMBLE_INTENSITY=0.7` – 70%). Дополнительно включается `USE_MOUSE_PITSTOP=1` в `system/cfg/pitstop.ini` (чтобы крестовина геймпада работала на TC, ABS, фары и взгляд назад) и активируется Advanced Gamepad Assist (`[JOYPAD_ASSIST] ENABLED=1` в `gamepad_fx.ini`). Если у вас уже настроен руль, скрипт не затрёт текущий `controls.ini`, пока `force_overwrite_controls` стоит в `false`, а при обнулённом `RUMBLE_INTENSITY=0` в режиме геймпада точечно восстановит только эту строку.
 - `content_manager.shortcut`: куда добавить ярлык Content Manager (`"ask"`, `"start_menu"`, `"desktop"`, `"both"` или `"none"`).
 - `modules.install_smp_pack` и `modules.run_browser_assist`: позволяют отключить загрузку SMP Racing или всю Фазу 2.
 - `modules.cleanup_removed_cars` и `removed_cars_cleanup_patterns`: перенос ненужных папок из `content/cars/` в бэкап по маскам имён (стоковые `ks_*` и `smp_*` защищены от удаления).
